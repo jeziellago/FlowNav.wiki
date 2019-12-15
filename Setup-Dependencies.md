@@ -51,6 +51,4 @@ dependencies {
 
 >**`Router` dependency is imported only on the `navigation module`**.
 >
->**The `app module` only needs `Annotation` dependency**
->
->**All `feature-module` will import the `Processor` and `Annotation` dependencies**
+>**All other modules will import the `Processor` and `Annotation` dependencies**
