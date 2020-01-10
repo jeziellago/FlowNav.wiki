@@ -2,14 +2,14 @@
 
 > The FlowNav library for now only support work with fragment when used with Navigation Component
 
-Working with a fragment is similar to activity. We need to annotate our fragment with `EntryFragmentFlowNav`, who receives two parameters: the first is a constant to identify the fragment destination, and the second is the name identifier to resource ID for the fragment. The resource ID should be created on the `navigation module`. 
+Working with a fragment is similar to activity. We need to annotate our fragment with `EntryFlowNav`, who receives two parameters: the first is a constant to identify the fragment destination, and the second is the name identifier to resource ID for the fragment. The resource ID should be created on the `navigation module`. 
 
->`@EntryFragmentFlowNav(DESTINATION_NAME, FRAGMENT_ID)`
+>`@EntryFlowNav(DESTINATION_NAME, FRAGMENT_ID)`
 
-Add `@EntryFragmentFlowNav` annotation on fragment
+Add `@EntryFlowNav` annotation on fragment
 
 ```kotlin
-@EntryFragmentFlowNav(DESTINATION_NAME, FRAGMENT_ID)
+@EntryFlowNav(DESTINATION_NAME, FRAGMENT_ID)
 class SampleFragment: Fragment() { ...
 ```
 
@@ -28,7 +28,7 @@ The `workWithNavGraphOf` will add new destinations on `navHost graph` or if the 
 
 The `FlowNavFragmentRouter` expose an function called `addDestination`, this function receive the flag `isStartDestination` and the `destinationKey`.
 
-You will use the `addDestination` function when you need to create a new destination for the navGraph. The flag `isStartDestination` is to inform if the destination is the `startDestination` of the navGraph. The `destinationKey` is a constant that you used on `@EntryFragmentFlowNav` annotation to identify the destination of the fragment.
+You will use the `addDestination` function when you need to create a new destination for the navGraph. The flag `isStartDestination` is to inform if the destination is the `startDestination` of the navGraph. The `destinationKey` is a constant that you used on `@EntryFlowNav` annotation to identify the destination of the fragment.
 
 ```kotlin
 object FragmentRouter : FlowNavFragmentRouter() {
@@ -44,7 +44,7 @@ object FragmentRouter : FlowNavFragmentRouter() {
 }
 ```
 
-If you need to create an action for the destination you will use `withActions` infix fun, the function is a HashMap where you will pass the fragment of the origin and the fragment destination, in both you will pass the constant that you used on `@EntryFragmentFlowNav` annotation to identify the destination of the fragment.
+If you need to create an action for the destination you will use `withActions` infix fun, the function is a HashMap where you will pass the fragment of the origin and the fragment destination, in both you will pass the constant that you used on `@EntryFlowNav` annotation to identify the destination of the fragment.
 
 
 ```kotlin
@@ -85,7 +85,7 @@ class ActivityStart : AppCompatActivity() {
 
 ```
 
-To navigate between the fragments, we need to use an extension function for `FlowNavFragmentRouter` called `navigateTo` who receive the constant that you used on `@EntryFragmentFlowNav` annotation to identify the destination of the fragment and a lifecycleOwner.
+To navigate between the fragments, we need to use an extension function for `FlowNavFragmentRouter` called `navigateTo` who receive the constant that you used on `@EntryFlowNav` annotation to identify the destination of the fragment and a lifecycleOwner.
 
 In the end, you will build a code similar to this.
 
