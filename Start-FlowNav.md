@@ -13,8 +13,6 @@ class MyApplication : Application() {
 
 > The `@FlowNavMain` helps to identify the Application class to the library.
 
-To initialize the library, we will call the `start` function from `FlowNavApp`, who will receiver `navActivityMap()` and/or `navFragmentMap()`. 
+To initialize the library, we will call the `start` function from `FlowNavApp`, who will receiver `getEntryMap()`. 
 
-> `navActivityMap()` is an extensions that provides the activity map annotated with `@EntryFlowNav`
-
-> `navFragmentMap()` is an extensions that provides the fragment map annotated with `@EntryFragmentFlowNav`.
+> `getEntryMap()` is an extensions that provides all references annotated with `@EntryFlowNav`
