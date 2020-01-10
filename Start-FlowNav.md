@@ -6,7 +6,7 @@ class MyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        FlowNavApp.start(navActivityMap(), navFragmentMap())
+        FlowNavApp.start(getEntryMap())
     }
 }
 ```
