@@ -13,7 +13,7 @@ class MyFirstOneFragment : Fragment() { ...
 
 ## Start Fragments 
 
-To get the expected fragment for the navigation, we need to use a context extension function named `start` and who expects the same string used on `@EntryFlowNav`.
+To get the expected fragment for the navigation, we need to use a context extension function named `startFragment` and who expects the same string used on `@EntryFlowNav`.
 
 ```kotlin
 startFragment(R.id.container, FEATURE_ONE)
