@@ -37,7 +37,7 @@ object FragmentRouter : FlowNavFragmentRouter() {
         workWithNavGraphOf(navHost, activity) {
             addDestination(
                 isStartDestination = true,
-                isTopLevelDestination = true
+                isTopLevelDestination = true,
                 destinationKey = DESTINATION_NAME
             )
         }
