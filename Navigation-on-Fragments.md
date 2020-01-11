@@ -29,7 +29,7 @@ createFragment(R.id.container, FEATURE_ONE)
     .commit()
 ```
 
-If you need to pass some arguments to the arguments, we will open lambda:
+If you need to pass some arguments to the fragment, we will open lambda:
 
 ```kotlin
 startFragment(R.id.container, FEATURE_ONE) { 
