@@ -116,7 +116,7 @@ class OriginFragment : Fragment() {
 
 ```
 
-To check the Support on navigation Up from the destinations graph we can call a extension function at FlowNavFragmentRouter called `navigateUp(...)`, we need to pass the lifecycleOwner to this function, for example, lets create a function on FragmentRouter who will get the value of `navigateUp`
+To check the Support on navigate Up from the destinations we can call a extension function at FlowNavFragmentRouter called `navigateUp(...)`, we need to pass the lifecycleOwner to this function, for example, lets create a function on FragmentRouter who will get the value of `navigateUp`
 
 ``` kotlin
 ...
