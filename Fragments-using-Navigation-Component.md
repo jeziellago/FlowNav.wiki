@@ -26,9 +26,9 @@ The FlowNav expose an extension function called `workWithNavGraphOf` for `FlowNa
 
 The `workWithNavGraphOf` will add new destinations on `navHost graph` or if the `navHost` don't have a `navGraph` he will create a `navGraph`  and inflate on `navHost`
 
-The `FlowNavFragmentRouter` expose an function called `addDestination`, this function receive the flag `isStartDestination` and the `destinationKey`.
+The `FlowNavFragmentRouter` expose an function called `addDestination`, this function receive the flag `isStartDestination`, `isTopLevelDestination` and the `destinationKey`.
 
-You will use the `addDestination` function when you need to create a new destination for the navGraph. The flag `isStartDestination` is to inform if the destination is the `startDestination` of the navGraph. The `destinationKey` is a constant that you used on `@EntryFlowNav` annotation to identify the destination of the fragment.
+You will use the `addDestination` function when you need to create a new destination for the navGraph. The flag `isStartDestination` is to inform if the destination is the `startDestination` of the navGraph, the flag `isTopLevelDestination` is to inform if the destination is an top level destination to configure the AppBarConfiguration, the `destinationKey` is a constant that you used on `@EntryFlowNav` annotation to identify the destination of the fragment.
 
 ```kotlin
 object FragmentRouter : FlowNavFragmentRouter() {
@@ -37,6 +37,7 @@ object FragmentRouter : FlowNavFragmentRouter() {
         workWithNavGraphOf(navHost, activity) {
             addDestination(
                 isStartDestination = true,
+                isTopLevelDestination = true
                 destinationKey = DESTINATION_NAME
             )
         }
@@ -113,4 +114,17 @@ class OriginFragment : Fragment() {
     }
 }
 
+```
+
+To check the Support on navigation Up from the destinations graph we can call a extension function at FlowNavFragmentRouter called `navigateUp(...)`, we need to pass the lifecycleOwner to this function, for example, lets create a function on FragmentRouter who will get the value of `navigateUp`
+
+``` kotlin
+...
+fun isNavigateUp(lifecycleOwner: LifecycleOwner) = navigateUp(lifecycleOwner)
+```
+
+On Our activity we need to configure the support navigate up. 
+
+``` kotlin
+override fun onSupportNavigateUp() = isNavigateUp(this)
 ```
