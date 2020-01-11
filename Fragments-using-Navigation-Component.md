@@ -126,5 +126,6 @@ fun isNavigateUp(lifecycleOwner: LifecycleOwner) = navigateUp(lifecycleOwner)
 On Our activity we need to configure the support navigate up. 
 
 ``` kotlin
+...
 override fun onSupportNavigateUp() = isNavigateUp(this)
 ```
