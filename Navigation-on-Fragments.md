@@ -45,3 +45,19 @@ myButton.setOnClickListener {
     startFragment(R.id.container, FEATURE_ONE)
 }
 ```
+
+## Using FragmentFactory
+```kotlin
+class MyActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // set fragment factory
+        setupFlowNavFragmentFactory(myFragmentFactory)
+        // or 
+        setupFlowNavFragmentFactory(supportFragmentManager.fragmentFactory)
+
+        super.onCreate(savedInstanceState)
+        ...
+    }
+}
+```
