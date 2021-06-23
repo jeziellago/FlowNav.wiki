@@ -5,13 +5,6 @@ FlowNav is a mobile library for Android that helps and provider a better way to 
 >**FlowNav is an annotation processor and tool to make navigation simple**.
 
 
-## Current Stable Version
-
-```gradle
-// latest stable
-flownav_version = '0.5.1'
-```
-
 ## Gradle
 
 ### Enable Kotlin Kapt
@@ -27,7 +20,7 @@ apply plugin: 'kotlin-kapt'
 ```groovy
 dependencies {
 
-    kapt "com.flownav:processor:$flownav_version"
+    kapt "dev.jeziellago:flownav-processor:$flownav_version"
 }
 ```
 
@@ -36,7 +29,7 @@ dependencies {
 ```groovy
 dependencies {
 
-    implementation "com.flownav:annotation:$flownav_version"
+    implementation "dev.jeziellago:flownav-annotation:$flownav_version"
 }
 ```
 
@@ -45,7 +38,7 @@ dependencies {
 ```groovy
 dependencies {
 
-    api "com.flownav:router:$flownav_version"
+    api "dev.jeziellago:flownav-router:$flownav_version"
 }
 ```
 
